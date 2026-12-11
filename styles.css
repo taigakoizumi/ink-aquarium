@@ -1,0 +1,228 @@
+.ink-aquarium-modal {
+  --iaq-ink: #102e38;
+  --iaq-muted: #4d6265;
+  --iaq-edge: #d8dfd5;
+  --iaq-paper: #f4f6ed;
+  --iaq-card: #e9f0e6;
+  --background-primary: var(--iaq-paper);
+  --text-normal: var(--iaq-ink);
+  --text-muted: var(--iaq-muted);
+  --text-faint: var(--iaq-muted);
+  width: min(790px, 96vw);
+  max-width: 96vw;
+  color: var(--iaq-ink);
+  background-color: var(--iaq-paper);
+}
+
+.theme-dark .ink-aquarium-modal {
+  --iaq-ink: #e9f6ee;
+  --iaq-muted: #a7c4be;
+  --iaq-edge: #294c50;
+  --iaq-paper: #132b34;
+  --iaq-card: #1b3940;
+}
+
+.ink-aquarium-modal .modal-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.9rem, 6vw, 2.85rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+  margin: 0;
+}
+
+.ink-aquarium .iaq-source {
+  color: var(--iaq-muted);
+  font-size: var(--font-ui-small);
+  margin: 0.45rem 0 1.05rem;
+}
+
+.ink-aquarium .iaq-toolbar {
+  display: flex;
+  gap: 0.35rem 0.7rem;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 0.65rem;
+}
+
+.ink-aquarium .iaq-summary,
+.ink-aquarium .iaq-limit {
+  color: var(--iaq-muted);
+  font-size: var(--font-ui-small);
+  line-height: 1.35;
+  margin: 0;
+}
+
+.ink-aquarium .iaq-toolbar button {
+  background: var(--iaq-card);
+  border: 1px solid var(--iaq-edge);
+  border-radius: 999px;
+  box-shadow: none;
+  color: var(--iaq-ink);
+  height: auto;
+  min-height: 36px;
+  padding: 0.25rem 0.8rem;
+  white-space: normal;
+}
+
+.ink-aquarium .iaq-tank {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid #397674;
+  height: clamp(255px, 49vw, 368px);
+  background: #145662;
+}
+
+.ink-aquarium .iaq-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ink-aquarium .iaq-fish {
+  --iaq-length: 64px;
+  --iaq-drift: 19%;
+  --iaq-height: 7%;
+  position: absolute;
+  display: grid;
+  place-items: center;
+  left: var(--iaq-x);
+  top: var(--iaq-y);
+  translate: -50% -50%;
+  width: clamp(44px, 15%, var(--iaq-length));
+  height: auto;
+  aspect-ratio: 1.45;
+  min-height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 42%;
+  box-shadow: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  animation: iaq-swim var(--iaq-period) ease-in-out var(--iaq-phase) infinite alternate;
+}
+
+.ink-aquarium .iaq-fish-sprite {
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 4px #071f2d80);
+}
+
+.ink-aquarium .iaq-fish[aria-pressed="true"] .iaq-fish-sprite {
+  filter: drop-shadow(0 0 6px #e7ffe1b0) drop-shadow(0 4px 4px #071f2da0);
+}
+
+@media (hover: hover) {
+  .ink-aquarium .iaq-fish:hover {
+    background: #d5f9e41a;
+    animation-play-state: paused;
+  }
+}
+
+.ink-aquarium .iaq-fish:focus-visible {
+  outline: 2px solid #edffd7;
+  outline-offset: 1px;
+  animation-play-state: paused;
+}
+
+.ink-aquarium .iaq-size-1 { --iaq-length: 76px; }
+.ink-aquarium .iaq-size-2 { --iaq-length: 89px; }
+.ink-aquarium .iaq-size-3 { --iaq-length: 103px; }
+.ink-aquarium .iaq-size-4 { --iaq-length: 119px; }
+.ink-aquarium .iaq-slot-0 { --iaq-x: 17%; --iaq-y: 21%; --iaq-period: 5s; --iaq-phase: -2s; }
+.ink-aquarium .iaq-slot-1 { --iaq-x: 44%; --iaq-y: 18%; --iaq-period: 7s; --iaq-phase: -1s; }
+.ink-aquarium .iaq-slot-2 { --iaq-x: 77%; --iaq-y: 22%; --iaq-period: 6s; --iaq-phase: -4s; }
+.ink-aquarium .iaq-slot-3 { --iaq-x: 17%; --iaq-y: 50%; --iaq-period: 8s; --iaq-phase: -6s; }
+.ink-aquarium .iaq-slot-4 { --iaq-x: 50%; --iaq-y: 50%; --iaq-period: 6s; --iaq-phase: -3s; }
+.ink-aquarium .iaq-slot-5 { --iaq-x: 83%; --iaq-y: 51%; --iaq-period: 5s; --iaq-phase: -2s; }
+.ink-aquarium .iaq-slot-6 { --iaq-x: 21%; --iaq-y: 77%; --iaq-period: 8s; --iaq-phase: -4s; }
+.ink-aquarium .iaq-slot-7 { --iaq-x: 48%; --iaq-y: 84%; --iaq-period: 6s; --iaq-phase: -3s; }
+.ink-aquarium .iaq-slot-8 { --iaq-x: 78%; --iaq-y: 77%; --iaq-period: 9s; --iaq-phase: -8s; }
+.ink-aquarium .iaq-slot-9 { --iaq-x: 33%; --iaq-y: 33%; --iaq-period: 5s; --iaq-phase: -2s; }
+.ink-aquarium .iaq-slot-10 { --iaq-x: 66%; --iaq-y: 35%; --iaq-period: 6s; --iaq-phase: -2s; }
+.ink-aquarium .iaq-slot-11 { --iaq-x: 63%; --iaq-y: 64%; --iaq-period: 7s; --iaq-phase: -4s; }
+
+.ink-aquarium .iaq-bubble {
+  position: absolute;
+  left: var(--iaq-x);
+  bottom: var(--iaq-y);
+  width: var(--iaq-width);
+  aspect-ratio: 1;
+  border: 1px solid #c9f9e287;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: iaq-rise 8s ease-in-out var(--iaq-phase) infinite;
+}
+
+.ink-aquarium .iaq-bubble-0 { --iaq-x: 12%; --iaq-y: 23%; --iaq-width: 8px; --iaq-phase: -2s; }
+.ink-aquarium .iaq-bubble-1 { --iaq-x: 25%; --iaq-y: 18%; --iaq-width: 5px; --iaq-phase: -5s; }
+.ink-aquarium .iaq-bubble-2 { --iaq-x: 35%; --iaq-y: 81%; --iaq-width: 8px; --iaq-phase: -4s; }
+.ink-aquarium .iaq-bubble-3 { --iaq-x: 68%; --iaq-y: 57%; --iaq-width: 13px; --iaq-phase: -6s; }
+.ink-aquarium .iaq-bubble-4 { --iaq-x: 89%; --iaq-y: 14%; --iaq-width: 11px; --iaq-phase: -3s; }
+.ink-aquarium .iaq-bubble-5 { --iaq-x: 91%; --iaq-y: 27%; --iaq-width: 6px; --iaq-phase: -4s; }
+
+.ink-aquarium .iaq-still :is(.iaq-fish, .iaq-bubble) {
+  animation-play-state: paused;
+}
+
+.ink-aquarium .iaq-specimen {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.7rem;
+  align-items: center;
+  border: 1px solid var(--iaq-edge);
+  border-radius: 12px;
+  background: var(--iaq-card);
+  margin-top: 0.75rem;
+  padding: 0.65rem 0.8rem;
+}
+
+.ink-aquarium .iaq-swatch {
+  width: 43px;
+  height: auto;
+}
+
+.ink-aquarium .iaq-word {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 1.05rem;
+}
+
+.ink-aquarium .iaq-caption {
+  color: var(--iaq-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.ink-aquarium .iaq-count {
+  font-family: Georgia, serif;
+  font-size: 1.55rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ink-aquarium .iaq-limit {
+  margin-top: 0.65rem;
+}
+
+@keyframes iaq-swim {
+  from { transform: translate(calc(-1 * var(--iaq-drift)), var(--iaq-height)) rotate(-3deg); }
+  to { transform: translate(var(--iaq-drift), calc(-1 * var(--iaq-height))) rotate(3deg); }
+}
+
+@keyframes iaq-rise {
+  0% { transform: translateY(11px); opacity: 0.3; }
+  50% { opacity: 0.9; }
+  100% { transform: translate(5px, -32px); opacity: 0.1; }
+}
+
+@media (max-width: 500px) {
+  .ink-aquarium .iaq-fish {
+    width: clamp(44px, calc(var(--iaq-length) * 0.67), min(21%, 72px));
+  }
+}
