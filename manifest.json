@@ -1,7 +1,7 @@
 {
   "id": "ink-aquarium",
   "name": "Ink Aquarium",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minAppVersion": "1.8.7",
   "description": "Turn words from your note into a school of swimming fish. Tap a fish to see its word and how often it appears.",
   "author": "TaigaKoizumi",
